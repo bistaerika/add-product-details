@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - E-commerce Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-section {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="text-2xl font-bold text-gray-800">ShopHub</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-600 font-semibold hover:text-indigo-600 transition">Products</a>
+                    <a href="add-product.html" class="text-indigo-600 font-semibold">Add Product</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl font-bold mb-3">Add New Product</h1>
+                <p class="text-xl text-indigo-100">Fill in the details below to add a product to your store</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Success Message -->
+            <div id="successMessage" class="hidden bg-green-100 border-l-4 border-green-500 text-green-700 p-6 rounded-lg mb-8 form-section">
+                <div class="flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-lg">Product Added Successfully!</p>
+                        <p class="text-sm">Your product has been added to the store.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Card -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden form-section">
+                <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-6">
+                    <h2 class="text-2xl font-bold text-white">Product Information</h2>
+                </div>
+                
+                <form id="productForm" onsubmit="handleSubmit(event)" class="p-8 space-y-6">
+                    <!-- Product Name -->
+                    <div>
+                        <label for="productName" class="block text-sm font-bold text-gray-700 mb-2">
+                            Product Name <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="productName" 
+                            required 
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                            placeholder="Enter product name"
+                        >
+                        <p class="text-gray-500 text-xs mt-1">Give your product a clear and descriptive name</p>
+                    </div>
+
+                    <!-- Price and Stock -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="productPrice" class="block text-sm font-bold text-gray-700 mb-2">
+                                Price (USD) <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-3.5 text-gray-500 font-semibold">$</span>
+                                <input 
+                                    type="number" 
+                                    id="productPrice" 
+                                    step="0.01" 
+                                    min="0" 
+                                    required 
+                                    class="w-full pl-8 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                                    placeholder="0.00"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="productStock" class="block text-sm font-bold text-gray-700 mb-2">
+                                Stock Quantity <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="number" 
+                                id="productStock" 
+                                min="0" 
+                                required 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                                placeholder="0"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label for="productCategory" class="block text-sm font-bold text-gray-700 mb-2">
+                            Category <span class="text-red-500">*</span>
+                        </label>
+                        <select 
+                            id="productCategory" 
+                            required 
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                        >
+                            <option value="">Select a category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Home & Garden">Home & Garden</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Books">Books</option>
+                            <option value="Toys">Toys</option>
+                            <option value="Beauty">Beauty</option>
+                            <option value="Food">Food</option>
+                            <option value="Automotive">Automotive</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label for="productDescription" class="block text-sm font-bold text-gray-700 mb-2">
+                            Description <span class="text-red-500">*</span>
+                        </label>
+                        <textarea 
+                            id="productDescription" 
+                            required 
+                            rows="5" 
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition resize-none"
+                            placeholder="Provide a detailed description of your product..."
+                        ></textarea>
+                        <p class="text-gray-500 text-xs mt-1">Include key features, specifications, and benefits</p>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div>
+                        <label for="productImage" class="block text-sm font-bold text-gray-700 mb-2">
+                            Product Image URL
+                        </label>
+                        <input 
+                            type="url" 
+                            id="productImage" 
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                            placeholder="https://example.com/image.jpg"
+                        >
+                        <p class="text-gray-500 text-xs mt-1">Optional: Add a URL to an image of your product</p>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div id="imagePreview" class="hidden">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Image Preview</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 bg-gray-50">
+                            <img id="previewImage" src="" alt="Preview" class="max-w-full h-64 object-contain mx-auto rounded">
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                        <button 
+                            type="submit" 
+                            class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-lg shadow-lg transition duration-300 flex items-center justify-center space-x-2"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <span>Add Product</span>
+                        </button>
+                        <button 
+                            type="button" 
+                            onclick="resetForm()" 
+                            class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-4 px-6 rounded-lg transition duration-300 flex items-center justify-center space-x-2"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            <span>Reset Form</span>
+                        </button>
+                        <a 
+                            href="index.html" 
+                            class="flex-1 bg-white border-2 border-gray-300 hover:border-indigo-600 text-gray-700 font-bold py-4 px-6 rounded-lg transition duration-300 flex items-center justify-center space-x-2"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                            <span>Back to Products</span>
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="mt-8 bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg">
+                <h3 class="font-bold text-blue-900 mb-3 flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Quick Tips
+                </h3>
+                <ul class="text-blue-800 text-sm space-y-2">
+                    <li>• Use clear, descriptive product names that customers can easily search for</li>
+                    <li>• Write detailed descriptions highlighting key features and benefits</li>
+                    <li>• Set competitive prices and keep stock quantities updated</li>
+                    <li>• Use high-quality product images for better customer engagement</li>
+                    <li>• Choose the most appropriate category for better discoverability</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-20">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">&copy; 2024 ShopHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Image preview
+        document.getElementById('productImage').addEventListener('input', function(e) {
+            const url = e.target.value;
+            const preview = document.getElementById('imagePreview');
+            const previewImage = document.getElementById('previewImage');
+            
+            if (url) {
+                previewImage.src = url;
+                preview.classList.remove('hidden');
+                
+                previewImage.onerror = function() {
+                    preview.classList.add('hidden');
+                };
+            } else {
+                preview.classList.add('hidden');
+            }
+        });
+
+        // Handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const product = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                description: document.getElementById('productDescription').value,
+                category: document.getElementById('productCategory').value,
+                stock: parseInt(document.getElementById('productStock').value),
+                image: document.getElementById('productImage').value || ''
+            };
+            
+            // Add to products array
+            products.push(product);
+            saveProducts();
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Reset form
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').classList.add('hidden');
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
